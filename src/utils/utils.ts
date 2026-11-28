@@ -51,7 +51,7 @@ export async function handleFelvetel(formData: FormData, setTrigger: React.Dispa
                 "body": JSON.stringify(ujKonyv)
             })
             if (!response.ok) {
-                throw new Error("Hiba a készlet állapotának változtatásánál")
+                throw new Error("Hiba az új könyv felvételénél")
             }
             setTrigger(elozo => !elozo)
         }
@@ -95,6 +95,22 @@ export async function handleArNoveles(konyv: Konyv, setTrigger: React.Dispatch<R
         })
         if (!response.ok) {
             throw new Error("Hiba a készlet állapotának változtatásánál")
+        }
+        setTrigger(elozo => !elozo)
+    }
+    catch (error) {
+        if (error instanceof Error) {
+            console.error(error)
+        }
+    }
+}
+export async function handleTorles(konyv: Konyv, setTrigger: React.Dispatch<React.SetStateAction<boolean>>) {
+    try {
+        const response = await fetch(`http://localhost:3000/konyvek/${konyv.id}`, {
+            "method": "DELETE"
+        })
+        if (!response.ok) {
+            throw new Error("Hiba könyv törlésénél")
         }
         setTrigger(elozo => !elozo)
     }

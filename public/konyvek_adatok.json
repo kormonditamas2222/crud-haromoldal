@@ -89,6 +89,15 @@
       "keszleten": true,
       "szerzo": "Balogh Luca",
       "mufaj": "Kaland"
+    },
+    {
+      "cim": "test",
+      "ar": 2000,
+      "kiadas_datuma": "2026-11-28T00:00:00.000Z",
+      "keszleten": true,
+      "szerzo": "test",
+      "mufaj": "test",
+      "id": "zozk80qeJbc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
