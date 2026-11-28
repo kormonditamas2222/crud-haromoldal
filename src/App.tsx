@@ -2,17 +2,13 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import type { Konyv } from './types/Konyv';
 import { KonyvRow } from './components/KonyvRow';
+import { handleFelvetel } from './utils/utils';
+
 
 function App() {
   const [oldalAllapot, setOldal] = useState("Felhasználó");
   const [konyvek, setKonyvek] = useState<Konyv[]>([]);
   const [trigger, setTrigger] = useState(false);
-  const [cim, setCim] = useState("");
-  const [ar, setAr] = useState(0);
-  const [kiadas_datuma, setKiadasDatuma] = useState<Date>();
-  const [keszleten, setKeszleten] = useState<boolean>();
-  const [szerzo, setSzerzo] = useState("");
-  const [mufaj, setMufaj] = useState("");
   useEffect(() => {
     async function load() {
       try {
@@ -116,13 +112,27 @@ function App() {
                   </tbody>
                 </table>
                 <h2>Új könyv felvétele</h2>
-                <form>
-                    <label htmlFor="cim" className="form-label"></label>
-                    <input type="text" name="cim" value={cim} onChange={(e) => setCim(e.target.value)}/>
-                    <label htmlFor="ar" className="form-label"></label>
-                    <input type="text" name="ar" value={ar} onChange={(e) => setAr(Number.isNaN(parseInt(e.target.value)) ? 0 : parseInt(e.target.value))}/>
-                    <label htmlFor="kiadas_datuma" className="form-label"></label>
-                    <input type="datetime" name="ar" value={kiadas_datuma?.toString()} onChange={(e) => setKiadasDatuma(new Date(e.target.value))}/>
+                <form action={(formData) => handleFelvetel(formData, setTrigger)}>
+                    <label htmlFor="cim" className="form-label">Cím</label>
+                    <input type="text" className='form-control' name="cim"/>
+                    <label htmlFor="ar" className="form-label">Ár</label>
+                    <input type="number" className='form-control' name="ar" min={2000}/>
+                    <label htmlFor="kiadas_datuma" className="form-label">Kiadás dátuma</label>
+                    <input type="datetime-local" className='form-control' name="kiadas_datuma"/>
+                    <label htmlFor="keszleten" className='form-label'>Készleten van?</label>
+                    <div className="form-check">
+                      <input type="radio" className='form-check-input' value="igen" name="keszleten" />
+                      <label htmlFor="keszleten" className='form-check-label'>Igen</label>
+                    </div>
+                    <div className="form-check">
+                      <input type="radio" className='form-check-input' value="nem" name="keszleten" />
+                      <label htmlFor="keszleten" className='form-check-label'>Nem</label>
+                    </div>
+                    <label htmlFor="szerzo" className="form-label">Szerző</label>
+                    <input type="text" className='form-control' name="szerzo"/>
+                    <label htmlFor="mufaj" className="form-label">Műfaj</label>
+                    <input type="text" className='form-control' name="mufaj"/>
+                    <button type="submit" className='btn btn-primary mt-2'>Felvétel</button>
                 </form>
               </>}
         </main>

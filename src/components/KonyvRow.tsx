@@ -16,7 +16,11 @@ export function KonyvRow(props: {konyv: Konyv, oldal: string, setTrigger: React.
             <button className="btn btn-primary mx-2" onClick={() => handleArCsokkentes(props.konyv, props.setTrigger)}>Ár csökkentés</button>
             <button className="btn btn-primary mx-2" onClick={() => handleArNoveles(props.konyv, props.setTrigger)}>Ár növelés</button>
         </td> : 
-        <td></td>}
+        <td>
+            <button className="btn btn-primary mx-2" onClick={() => handleAllapotValtozas(props.konyv, props.setTrigger)}>Készlet állapot változtatás</button>
+            <button className="btn btn-primary mx-2" onClick={() => handleArCsokkentes(props.konyv, props.setTrigger)}>Ár csökkentés</button>
+            <button className="btn btn-primary mx-2" onClick={() => handleArNoveles(props.konyv, props.setTrigger)}>Ár növelés</button>
+        </td>}
     </tr>
     )
 }
